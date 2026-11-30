@@ -1,4 +1,4 @@
-# Graph Augmentation vs. Efficient Distillation for CLIP Image–Text Retrieval
+# Graph Augmentation and Efficient Distillation for CLIP Image–Text Retrieval
 
 M.Tech project (MTP), stage 1. This repository has all the code, result tables, figures, the paper draft and the
 presentation material.
