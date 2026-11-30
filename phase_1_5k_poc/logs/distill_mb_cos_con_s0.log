@@ -1,0 +1,26 @@
+device mps  train 20000  val 1000  losses ['cos', 'con']  arch mobilenet_v3_small
+ep  1/15  cos 0.5643  con 2.8346  | val i2t R@1 15.0 t2i R@1 19.0  (67s)
+ep  2/15  cos 0.3137  con 1.3113  | val i2t R@1 20.9 t2i R@1 23.1  (66s)
+ep  3/15  cos 0.2941  con 1.0686  | val i2t R@1 23.6 t2i R@1 25.2  (66s)
+ep  4/15  cos 0.2826  con 0.9211  | val i2t R@1 25.4 t2i R@1 26.2  (66s)
+ep  5/15  cos 0.2752  con 0.8064  | val i2t R@1 27.1 t2i R@1 27.0  (65s)
+ep  6/15  cos 0.2692  con 0.7339  | val i2t R@1 27.9 t2i R@1 29.4  (66s)
+ep  7/15  cos 0.2640  con 0.6648  | val i2t R@1 28.9 t2i R@1 30.8  (65s)
+ep  8/15  cos 0.2603  con 0.5958  | val i2t R@1 29.8 t2i R@1 29.6  (65s)
+ep  9/15  cos 0.2559  con 0.5504  | val i2t R@1 29.3 t2i R@1 30.2  (65s)
+ep 10/15  cos 0.2524  con 0.5001  | val i2t R@1 30.1 t2i R@1 30.6  (65s)
+ep 11/15  cos 0.2498  con 0.4706  | val i2t R@1 31.5 t2i R@1 32.0  (65s)
+ep 12/15  cos 0.2484  con 0.4418  | val i2t R@1 32.6 t2i R@1 31.1  (65s)
+ep 13/15  cos 0.2464  con 0.4221  | val i2t R@1 32.3 t2i R@1 30.9  (65s)
+ep 14/15  cos 0.2453  con 0.4108  | val i2t R@1 31.0 t2i R@1 31.7  (65s)
+ep 15/15  cos 0.2452  con 0.4083  | val i2t R@1 31.4 t2i R@1 31.8  (65s)
+
+TEST (10 splits x 1000 images)
+  i2t_r1: student 31.03 +- 1.40   teacher 51.95
+  i2t_r5: student 65.51 +- 1.61   teacher 79.72
+  i2t_r10: student 79.84 +- 1.83   teacher 89.48
+  t2i_r1: student 31.96 +- 0.85   teacher 47.86
+  t2i_r5: student 66.10 +- 1.59   teacher 76.45
+  t2i_r10: student 79.95 +- 1.92   teacher 86.92
+  cos(student, teacher) = 0.7432
+saved graph_rag_blip/phase_1_5k_poc/results/distill/mb_cos_con_s0.json   params 2.04M   train 16.4 min

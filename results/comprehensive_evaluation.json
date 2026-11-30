@@ -1,0 +1,152 @@
+{
+  "exp1_baseline": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5100135803223,
+      "inference_time_ms": 52.09132690429687,
+      "throughput_ips": 19.19705370218766
+    },
+    "accuracy": {
+      "top1_acc": 29.100000858306885,
+      "top5_acc": 54.98,
+      "precision": 0.29100000858306885,
+      "recall": 0.29100000858306885,
+      "f1_score": 0.29100000858306885,
+      "map": 0.38747,
+      "auc": 0.29100000858306885,
+      "log_loss": 1.2344316386730205
+    },
+    "num_samples": 5000
+  },
+  "exp2_entities": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5100135803223,
+      "inference_time_ms": 275.0841884613037,
+      "throughput_ips": 3.635250741213251
+    },
+    "accuracy": {
+      "top1_acc": 28.97999882698059,
+      "top5_acc": 54.94,
+      "precision": 0.2897999882698059,
+      "recall": 0.2897999882698059,
+      "f1_score": 0.2897999882698059,
+      "map": 0.3864266666666667,
+      "auc": 0.2897999882698059,
+      "log_loss": 1.2385639445068992
+    },
+    "num_samples": 5000
+  },
+  "exp3_full_graph": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5108394622803,
+      "inference_time_ms": 716.3699531555176,
+      "throughput_ips": 1.3959267772121493
+    },
+    "accuracy": {
+      "top1_acc": 28.940001130104065,
+      "top5_acc": 54.900000000000006,
+      "precision": 0.28940001130104065,
+      "recall": 0.28940001130104065,
+      "f1_score": 0.28940001130104065,
+      "map": 0.3864366666666667,
+      "auc": 0.28940001130104065,
+      "log_loss": 1.2399450801924272
+    },
+    "num_samples": 5000
+  },
+  "exp4_with_gnn": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5100135803223,
+      "inference_time_ms": 708.1608226776123,
+      "throughput_ips": 1.4121086171060984
+    },
+    "accuracy": {
+      "top1_acc": 28.97999882698059,
+      "top5_acc": 54.98,
+      "precision": 0.2897999882698059,
+      "recall": 0.2897999882698059,
+      "f1_score": 0.2897999882698059,
+      "map": 0.3869666666666666,
+      "auc": 0.2897999882698059,
+      "log_loss": 1.2385639445068992
+    },
+    "num_samples": 5000
+  },
+  "exp5_full_rag": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5100135803223,
+      "inference_time_ms": 720.6107139587402,
+      "throughput_ips": 1.3877118125352446
+    },
+    "accuracy": {
+      "top1_acc": 28.97999882698059,
+      "top5_acc": 54.779999999999994,
+      "precision": 0.2897999882698059,
+      "recall": 0.2897999882698059,
+      "f1_score": 0.2897999882698059,
+      "map": 0.38620666666666664,
+      "auc": 0.2897999882698059,
+      "log_loss": 1.2385639445068992
+    },
+    "num_samples": 5000
+  },
+  "exp6_joint_train": {
+    "parameters": {
+      "total": 154232578,
+      "trainable": 3610626,
+      "frozen": 150621952,
+      "trainable_pct": 2.3410268095239903
+    },
+    "efficiency": {
+      "flops_billion": 5.5,
+      "model_size_mb": 588.5112524032593,
+      "inference_time_ms": 711.3019935607911,
+      "throughput_ips": 1.4058726237979193
+    },
+    "accuracy": {
+      "top1_acc": 29.019999504089355,
+      "top5_acc": 55.08,
+      "precision": 0.29019999504089355,
+      "recall": 0.29019999504089355,
+      "f1_score": 0.29019999504089355,
+      "map": 0.38717666666666667,
+      "auc": 0.29019999504089355,
+      "log_loss": 1.237184611030747
+    },
+    "num_samples": 5000
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mobilenet_v3_small": {
+    "params": 927008,
+    "flops_per_image": 109793152,
+    "latency_ms_per_image_cpu_bs1": 106.44738674163818,
+    "latency_ms_per_image_mps_bs32": 0.8339188992977142,
+    "feature_dim": 576
+  },
+  "efficientnet_b0": {
+    "params": 4007548,
+    "flops_per_image": 769069504,
+    "latency_ms_per_image_cpu_bs1": 291.0259008407593,
+    "latency_ms_per_image_mps_bs32": 4.010703414678574,
+    "feature_dim": 1280
+  },
+  "clip_vit_b32": {
+    "params": 87849216,
+    "flops_per_image": 8724676608,
+    "latency_ms_per_image_cpu_bs1": 33.21237564086914,
+    "latency_ms_per_image_mps_bs32": 4.331700503826141,
+    "feature_dim": 512
+  }
+}

@@ -1,0 +1,49 @@
+# EfficientNet Model-Specific Configuration
+# Used by: scripts 6 & 7
+
+model_name: 'efficientnet'
+model_type: 'from_scratch'  # Training from scratch (not pre-trained)
+
+# ============================================================================
+# ARCHITECTURE
+# ============================================================================
+backbone:
+  name: 'efficientnet'
+  variant: 'b0'  # b0 (small) to b7 (large) - we use b0 for 5K dataset
+  drop_path_rate: 0.2
+
+# ============================================================================
+# PROJECTION HEAD
+# ============================================================================
+# After backbone, project to embedding space
+projection_head:
+  input_dim: 1280  # EfficientNet-B0 output
+  hidden_dim: 512
+  output_dim: 256  # Embedding dimension
+  dropout: 0.1
+
+# ============================================================================
+# TRAINING
+# ============================================================================
+embedding_dim: 256
+temperature: 0.07  # Temperature for contrastive loss
+contrastive_loss_weight: 1.0
+
+# ============================================================================
+# OPTIMIZATION
+# ============================================================================
+optimizer: 'adam'
+learning_rate: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+accumulation_steps: 1
+
+# ============================================================================
+# EXPECTED METRICS
+# ============================================================================
+# On 5K COCO images (5000-way matching):
+# - Baseline accuracy: ~26-30%
+# - With graphs: ~29-34%
+# - Top-5 accuracy: ~50-60%
+# - Parameters: ~5.3M (medium model)
+# - FLOPs: ~1.0B (between MobileNet and CLIP)

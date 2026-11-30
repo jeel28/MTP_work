@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 31822.28it/s]
+onnxruntime 1.31.1 | providers ['CoreMLExecutionProvider', 'AzureExecutionProvider', 'CPUExecutionProvider']
+graph_rag_blip/phase_1_5k_poc/scripts/21_benchmark_onnx_cpu.py:39: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m, (x,), str(path), input_names=['u8'], output_names=['emb'],
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/transformers/models/clip/modeling_clip.py:204: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not interpolate_pos_encoding and (height != self.image_size or width != self.image_size):
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:124: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+
+CLIP ViT-B/32 (teacher): ONNX file 351.6 MB, max|torch-onnx| = 1.49e-06
+  cpu(ORT) bs= 1: median    27.05 ms (p05 26.63, p95 27.79) =   27.05 ms/img,    37.0 img/s
+  cpu(ORT) bs=32: median   714.97 ms (p05 708.89, p95 729.18) =   22.34 ms/img,    44.8 img/s
+
+EfficientNet-B0 (student): ONNX file 23.3 MB, max|torch-onnx| = 1.71e-07
+  cpu(ORT) bs= 1: median     9.92 ms (p05 9.14, p95 10.89) =    9.92 ms/img,   100.8 img/s
+  cpu(ORT) bs=32: median   189.57 ms (p05 187.55, p95 210.07) =    5.92 ms/img,   168.8 img/s
+
+MobileNetV3-Small (student): ONNX file 8.2 MB, max|torch-onnx| = 1.94e-07
+  cpu(ORT) bs= 1: median     2.06 ms (p05 1.93, p95 2.25) =    2.06 ms/img,   485.6 img/s
+  cpu(ORT) bs=32: median    41.96 ms (p05 41.13, p95 43.21) =    1.31 ms/img,   762.7 img/s
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/efficiency_onnx_cpu.json

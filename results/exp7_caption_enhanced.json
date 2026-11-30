@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "top1_acc": 29.100000858306885,
+    "top5_acc": 54.98
+  },
+  "caption_enhanced": {
+    "top1_acc": 0.03999999898951501,
+    "top5_acc": 0.08
+  },
+  "improvement": -29.06000085931737,
+  "improvement_pct": -99.86254296285323
+}

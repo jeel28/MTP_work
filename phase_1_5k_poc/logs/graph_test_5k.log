@@ -1,0 +1,67 @@
+seed 0 baseline_head    i2t R@1 50.20  R@5 79.70  t2i R@1 51.40  (best ep 0)
+seed 0 baseline_mlp     i2t R@1 50.20  R@5 78.20  t2i R@1 49.90  (best ep 0)
+seed 0 graph_random     i2t R@1 50.20  R@5 80.10  t2i R@1 52.40  (best ep 6)
+seed 0 graph_flat       i2t R@1 50.20  R@5 81.20  t2i R@1 51.00  (best ep 8)
+seed 0 graph_retrieved  i2t R@1 50.20  R@5 80.20  t2i R@1 52.90  (best ep 6)
+seed 1 baseline_head    i2t R@1 51.30  R@5 79.70  t2i R@1 50.50  (best ep 0)
+seed 1 baseline_mlp     i2t R@1 50.20  R@5 81.70  t2i R@1 51.60  (best ep 4)
+seed 1 graph_random     i2t R@1 52.00  R@5 82.90  t2i R@1 52.20  (best ep 4)
+seed 1 graph_flat       i2t R@1 51.20  R@5 82.70  t2i R@1 51.30  (best ep 8)
+seed 1 graph_retrieved  i2t R@1 51.10  R@5 82.50  t2i R@1 51.50  (best ep 5)
+seed 2 baseline_head    i2t R@1 52.60  R@5 81.60  t2i R@1 51.40  (best ep 0)
+seed 2 baseline_mlp     i2t R@1 51.20  R@5 82.60  t2i R@1 52.00  (best ep 12)
+seed 2 graph_random     i2t R@1 52.50  R@5 83.10  t2i R@1 53.10  (best ep 25)
+seed 2 graph_flat       i2t R@1 51.60  R@5 82.60  t2i R@1 52.30  (best ep 8)
+seed 2 graph_retrieved  i2t R@1 52.20  R@5 82.80  t2i R@1 52.20  (best ep 20)
+seed 3 baseline_head    i2t R@1 50.30  R@5 79.20  t2i R@1 49.40  (best ep 0)
+seed 3 baseline_mlp     i2t R@1 48.20  R@5 79.90  t2i R@1 50.70  (best ep 5)
+seed 3 graph_random     i2t R@1 48.70  R@5 80.70  t2i R@1 51.10  (best ep 5)
+seed 3 graph_flat       i2t R@1 47.90  R@5 79.80  t2i R@1 50.90  (best ep 4)
+seed 3 graph_retrieved  i2t R@1 49.60  R@5 80.40  t2i R@1 51.10  (best ep 6)
+seed 4 baseline_head    i2t R@1 48.50  R@5 81.80  t2i R@1 48.90  (best ep 18)
+seed 4 baseline_mlp     i2t R@1 48.20  R@5 80.70  t2i R@1 48.40  (best ep 17)
+seed 4 graph_random     i2t R@1 47.20  R@5 80.60  t2i R@1 49.60  (best ep 11)
+seed 4 graph_flat       i2t R@1 46.60  R@5 80.40  t2i R@1 49.70  (best ep 6)
+seed 4 graph_retrieved  i2t R@1 48.30  R@5 80.60  t2i R@1 49.60  (best ep 13)
+seed 5 baseline_head    i2t R@1 50.70  R@5 82.50  t2i R@1 51.20  (best ep 8)
+seed 5 baseline_mlp     i2t R@1 49.50  R@5 81.50  t2i R@1 50.90  (best ep 8)
+seed 5 graph_random     i2t R@1 50.80  R@5 81.40  t2i R@1 52.00  (best ep 5)
+seed 5 graph_flat       i2t R@1 48.80  R@5 81.00  t2i R@1 49.40  (best ep 19)
+seed 5 graph_retrieved  i2t R@1 50.30  R@5 81.10  t2i R@1 51.80  (best ep 4)
+seed 6 baseline_head    i2t R@1 51.30  R@5 79.50  t2i R@1 52.80  (best ep 0)
+seed 6 baseline_mlp     i2t R@1 49.60  R@5 78.60  t2i R@1 52.20  (best ep 0)
+seed 6 graph_random     i2t R@1 52.00  R@5 81.80  t2i R@1 51.90  (best ep 4)
+seed 6 graph_flat       i2t R@1 51.20  R@5 83.20  t2i R@1 52.20  (best ep 15)
+seed 6 graph_retrieved  i2t R@1 52.30  R@5 81.50  t2i R@1 51.40  (best ep 4)
+seed 7 baseline_head    i2t R@1 49.50  R@5 82.90  t2i R@1 50.20  (best ep 9)
+seed 7 baseline_mlp     i2t R@1 48.80  R@5 82.20  t2i R@1 49.50  (best ep 19)
+seed 7 graph_random     i2t R@1 49.80  R@5 82.30  t2i R@1 50.30  (best ep 20)
+seed 7 graph_flat       i2t R@1 50.10  R@5 81.80  t2i R@1 50.00  (best ep 4)
+seed 7 graph_retrieved  i2t R@1 49.50  R@5 82.30  t2i R@1 49.90  (best ep 12)
+seed 8 baseline_head    i2t R@1 47.30  R@5 81.60  t2i R@1 50.10  (best ep 7)
+seed 8 baseline_mlp     i2t R@1 46.30  R@5 78.80  t2i R@1 49.60  (best ep 3)
+seed 8 graph_random     i2t R@1 47.20  R@5 80.70  t2i R@1 50.00  (best ep 7)
+seed 8 graph_flat       i2t R@1 46.40  R@5 80.00  t2i R@1 48.90  (best ep 3)
+seed 8 graph_retrieved  i2t R@1 47.00  R@5 80.70  t2i R@1 49.70  (best ep 7)
+seed 9 baseline_head    i2t R@1 50.60  R@5 79.10  t2i R@1 49.60  (best ep 0)
+seed 9 baseline_mlp     i2t R@1 47.40  R@5 79.10  t2i R@1 49.70  (best ep 19)
+seed 9 graph_random     i2t R@1 48.20  R@5 79.90  t2i R@1 49.50  (best ep 19)
+seed 9 graph_flat       i2t R@1 45.90  R@5 79.20  t2i R@1 48.40  (best ep 11)
+seed 9 graph_retrieved  i2t R@1 45.60  R@5 76.90  t2i R@1 46.80  (best ep 2)
+
+==============================================================================
+variant                   i2t R@1        i2t R@5        t2i R@1   added params
+zero_shot            52.44±1.39   81.14±1.13   48.84±1.52   0
+baseline_head        50.23±1.43   80.76±1.38   50.55±1.10   0
+baseline_mlp         48.96±1.40   80.33±1.54   50.45±1.17   656,384
+graph_random         49.86±1.88   81.35±1.08   51.21±1.22   985,088
+graph_flat           48.99±2.06   81.19±1.29   50.41±1.27   787,712
+graph_retrieved      49.61±2.04   80.90±1.59   50.69±1.66   985,088
+
+Paired differences (i2t R@1, graph_retrieved minus X):
+  graph_retrieved_vs_baseline_head     -0.62 ± 1.52  wins 1/10
+  graph_retrieved_vs_baseline_mlp      +0.65 ± 1.08  wins 8/10
+  graph_retrieved_vs_graph_random      -0.25 ± 0.98  wins 3/10
+  graph_retrieved_vs_graph_flat        +0.62 ± 0.81  wins 6/10
+
+Saved graph_rag_blip/phase_1_5k_poc/results/graph_test_5k.json

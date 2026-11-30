@@ -1,0 +1,355 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\pmm}[1]{{\scriptsize$\pm$#1}}
+
+\begin{document}
+
+\title{Do Scene Graphs Help CLIP Retrieval?\\
+A Controlled Negative Result and an Efficient\\ Distillation-plus-Cascade Alternative}
+
+\author{\IEEEauthorblockN{Student Name}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering}\\
+\textit{Institute Name}\\
+City, India \\
+email@institute.ac.in}
+\and
+\IEEEauthorblockN{Guide Name}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering}\\
+\textit{Institute Name}\\
+City, India \\
+email@institute.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+We study two routes for improving image--text retrieval built on CLIP: adding structured knowledge in the form of
+scene graphs, and compressing CLIP for cheap deployment. First, under controlled conditions (10 seeds, with random-graph,
+flat-graph, oracle-graph and equal-capacity controls), fusing retrieved graphs, built from captions or taken from Visual
+Genome, into frozen CLIP or weak CNN features gives no reliable gain on a 5K-image COCO benchmark. A zero-training pilot
+on Urban1K, whose descriptions average 107 words and exceed CLIP's 77-token limit, reaches the same conclusion: adding
+graph embeddings lowers CLIP's R@1 by 5.5 points relative to simple sentence averaging (95\% CI excludes zero), whereas a model
+that reads long text natively (Long-CLIP) gains up to 26 points. Second, we distil the CLIP ViT-B/32 image tower into
+EfficientNet-B0 (5.8M parameters) and MobileNetV3-Small (2.0M) using cached teacher embeddings. The students retain
+75/88\% and 59/66\% of CLIP's COCO R@1 (image-to-text/text-to-image), and an ablation shows that the contrastive term
+against CLIP's text embeddings does most of the work. Transfer to Flickr30k is weak (34--55\% retained) and is only
+partly reduced by more or more varied training data. Third, a cascade in which the student shortlists 20 candidates
+and CLIP re-ranks them recovers 99\% of CLIP's COCO text-to-image R@1 at 3\% of the image-encoder FLOPs. We report all
+negative results and limitations explicitly.
+\end{abstract}
+
+\begin{IEEEkeywords}
+image--text retrieval, CLIP, scene graphs, knowledge distillation, cascade retrieval, negative results
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Contrastive vision--language models such as CLIP~\cite{radford2021clip} are the default backbone for image--text
+retrieval. Two practical questions arise when building on them. (i) Can \emph{structured knowledge} help? Scene graphs
+make objects, attributes and relations explicit~\cite{johnson2015sg,krishna2017vg}, CLIP is known to treat text partly
+as a bag of words~\cite{yuksekgonul2023aro}, and retrieval-augmented and graph-augmented pipelines are popular in
+language modelling~\cite{lewis2020rag,edge2024graphrag}. (ii) Can CLIP be made \emph{cheap}? Its ViT-B/32 image tower
+has 87.9M parameters and costs 8.7 GFLOPs per image, which is heavy for on-device or large-gallery use.
+
+This paper reports a controlled study of both questions. Our contributions are:
+\begin{itemize}
+\item A controlled test of graph augmentation for CLIP retrieval with caption-derived and Visual Genome graphs, on
+strong (CLIP) and weak (CNN) features, with random, flat, oracle and equal-capacity controls over 10 seeds. Graphs give
+no reliable gain (Sec.~\ref{sec:res-graph}).
+\item A long-text pilot on Urban1K showing that graphs still do not help when the text exceeds CLIP's context, while
+native long-text encoding does (Sec.~\ref{sec:res-long}).
+\item A simple cached-teacher distillation of CLIP's image tower into MobileNetV3-S and EfficientNet-B0, with a loss
+ablation, a transfer test, and data-scaling and data-variety studies (Sec.~\ref{sec:res-distill}).
+\item A student-shortlist/CLIP-re-rank cascade that recovers almost all of CLIP's accuracy at a small fraction of the
+cost, plus a first fully small model with a distilled text tower (Sec.~\ref{sec:res-cascade}).
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{Scene graphs for retrieval.} Johnson et al.~\cite{johnson2015sg} retrieve images with scene-graph queries, and
+later work matches visual and textual scene graphs for relation-aware retrieval~\cite{wang2020sgm}. Visual
+Genome~\cite{krishna2017vg} provides dense human-annotated graphs. Unlike these works, we ask whether graphs add value
+\emph{on top of} a strong pretrained embedding, with explicit controls for extra input and extra capacity.
+
+\textbf{CLIP compression.} TinyCLIP~\cite{wu2023tinyclip} uses affinity mimicking and weight inheritance,
+MobileCLIP~\cite{vasu2024mobileclip} uses multi-modal reinforced training at scale, and CLIP-KD~\cite{yang2024clipkd}
+compares distillation objectives. Classical distillation~\cite{hinton2015kd} and InfoNCE~\cite{oord2018cpc} underlie our
+losses. Our setting is deliberately small (20K images, one laptop) and uses ImageNet CNNs~\cite{howard2019mnv3,tan2019effnet}
+as students.
+
+\textbf{Long text and cascades.} Long-CLIP~\cite{zhang2024longclip} extends CLIP's text context to 248 tokens.
+Retrieve-then-re-rank designs use a cheap first stage and an expensive second stage~\cite{miech2021fastslow,li2021albef};
+our cascade uses a distilled student as the first stage and CLIP as the second.
+
+% ---------------------------------------------------------------------------
+\section{Method}
+
+\subsection{Graph augmentation}
+\label{sec:graph}
+We use frozen 512-d CLIP ViT-B/32 embeddings for 5,000 COCO~\cite{lin2014coco} images and their captions. Two graph
+knowledge bases (KBs) are built: a \emph{caption-graph KB} of 5,000 graphs parsed from COCO train2014 captions with a
+dependency parser~\cite{honnibal2020spacy} (2.95 nodes and 0.38 edges per graph on average; 27.5\% have any edge), and a
+\emph{Visual Genome KB} of 42,732 human-annotated scene graphs (up to 20 objects and 20 relation triples each). Node and
+relation texts are embedded with CLIP's text tower.
+
+For each image, the top-5 KB graphs are retrieved by embedding similarity and weighted by
+$\mathrm{softmax}(\mathrm{sim}/0.05)$. A graph encoder (node MLP, one round of message passing along edges, mean
+pooling) produces a graph vector $g$, which is fused residually: $z = W x + f([x; g])$, where $x$ is the image embedding
+and the last layer of the MLP $f$ is zero-initialised, so training starts from the no-graph model. The text side uses a
+linear head; training uses a symmetric contrastive loss.
+
+\textbf{Conditions.} \emph{baseline head} (linear heads only); \emph{baseline MLP} (same fusion MLP, $g=0$; controls for
+capacity); \emph{random graph} (random KB graphs; controls for extra input); \emph{flat graph} (mean graph-text
+embedding, no structure); \emph{retrieved graph} (the method); \emph{oracle graph} (the image's own graph; a privileged
+upper bound). For weak backbones, frozen ImageNet MobileNetV3-S and EfficientNet-B0 features replace CLIP image features,
+and retrieval uses a ridge map from CNN features to the graph-text space.
+
+\subsection{Distillation with a cached teacher}
+\label{sec:distill}
+CLIP is run once over 20K COCO train2014 images to cache its image embedding $t_{img}$ and the embeddings of the 5
+captions per image; it is never run during training (Fig.~\ref{fig:pipeline}a). The student is an ImageNet-pretrained
+CNN followed by an MLP head ($d \rightarrow 1024 \rightarrow$ GELU $\rightarrow 512$) and $\ell_2$ normalisation, which gives
+an embedding $s$. With one randomly chosen caption embedding $t_{txt}$ per image per step, and the logit scale fixed at
+CLIP's value of 100, the loss is
+\begin{equation}
+\mathcal{L} = \underbrace{1-\cos(s, t_{img})}_{\mathcal{L}_{cos}}
++ \underbrace{\mathrm{InfoNCE}(s, t_{txt})}_{\mathcal{L}_{con}}
++ \underbrace{\mathrm{KL}\big(p_T \,\|\, p_S\big)}_{\mathcal{L}_{sim}},
+\end{equation}
+where $\mathcal{L}_{con}$ is symmetric in-batch InfoNCE~\cite{oord2018cpc}, and $p_T$ and $p_S$ are the in-batch
+image-to-caption similarity distributions of teacher and student (both directions averaged). The students are trained
+with AdamW (lr $5\times10^{-4}$, batch 128, 15 epochs, horizontal flips) and 3 seeds. At test time the student image
+embedding is matched against CLIP's frozen text embeddings.
+
+\textbf{Text student.} To shrink the text side as well, we train a 6-layer causal transformer (width 256, 4 heads, FFN 1024,
+end-of-text pooling, linear map to 512-d) whose token and position embeddings are initialised from a PCA projection of
+CLIP's. It has 17.5M parameters (12.7M in the token table) against 63.4M for CLIP's text tower. It is trained on 100K COCO
+and 50K CC3M~\cite{sharma2018cc} captions with a cosine loss to CLIP's text embedding plus InfoNCE against CLIP image
+embeddings.
+
+\subsection{Cascade retrieval}
+For text-to-image retrieval over $N$ gallery images, the student scores all $N$ images, keeps the top $K$, and CLIP's
+image tower re-scores only those $K$ (Fig.~\ref{fig:pipeline}b). With nothing precomputed, the image-encoder cost per
+query is $N F_{s} + K F_{CLIP}$ against $N F_{CLIP}$ for CLIP alone ($F_{CLIP}=8.73$, $F_{EB0}=0.77$,
+$F_{MB}=0.11$ GFLOPs).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_pipeline.pdf}
+\caption{(a) Distillation: CLIP outputs are cached once; the student is trained against them with three losses.
+(b) Cascade: the student shortlists $K$ gallery images and CLIP re-ranks only those.}
+\label{fig:pipeline}
+\end{figure*}
+
+% ---------------------------------------------------------------------------
+\section{Experimental Setup}
+
+\textbf{Graph benchmark.} 5,000 COCO images; for each of 10 seeds, a new 3600/400/1000 train/validation/test split and
+a new initialisation; 30 epochs, AdamW (lr $3\times10^{-4}$, $10^{-3}$ for weak backbones); best epoch chosen on
+validation. We report 1000-way R@1 (mean over seeds; the standard deviation across seeds is 1.2--1.6 points).
+
+\textbf{Distillation.} COCO: 5,000 val2014 images in 10 random 1K splits with the 5-caption protocol (these are our own
+splits, not the Karpathy 5-fold test~\cite{karpathy2015}). Flickr30k~\cite{young2014flickr}: Karpathy 1K test split, one
+gallery, 5 captions per image, never used for training. TinyCLIP-ViT-8M/16~\cite{wu2023tinyclip} (trained on 15M YFCC
+pairs, zero-shot here) serves as a published reference. Latency is measured with ONNX Runtime on a laptop CPU at batch 1.
+
+\textbf{Long-text pilot.} Urban1K~\cite{zhang2024longclip}: 1,000 images, each with one description of 107 words on
+average (74--179); every description exceeds 77 tokens. No training is involved.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+
+\subsection{Graph augmentation gives no reliable gain}
+\label{sec:res-graph}
+
+Table~\ref{tab:graph} shows that every trained variant lies within about one point of the others, and the spread across
+seeds is larger than that. Retrieved graphs do not beat random graphs on the caption KB (49.6 vs.\ 49.9 i2t R@1) and are
+level with them on Visual Genome. In paired comparisons, the retrieved graph beats the equal-capacity baseline MLP in
+8/10 seeds (+0.65 i2t R@1) but beats the plain linear head in only 1/10 ($-0.62$). Even the oracle graph, which leaks the
+image's own annotation, does not help CLIP features. With weak CNN features, where there is more room for extra
+information, the oracle gains only +0.8 R@1 on MobileNetV3-S and nothing on EfficientNet-B0. This is not caused by poor
+retrieval: the top-1 retrieved graph has a cosine of 0.72--0.78 to the image's own graph, against 0.57 for a random
+graph. Because the 5K results showed no signal, the planned 82K-image run was not carried out.
+
+\begin{table}[t]
+\centering
+\caption{Graph augmentation on 5K COCO images: R@1 (i2t / t2i), mean over 10 seeds. Seed std 1.2--1.6.}
+\label{tab:graph}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{CLIP features} & \multicolumn{2}{c}{Weak CNN features (VG KB)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Condition & Caption KB & VG KB & MobileNetV3-S & EffNet-B0 \\
+\midrule
+Zero-shot CLIP & 52.4 / 48.8 & 52.0 / 47.9 & -- & -- \\
+Baseline head  & 50.2 / 50.5 & 49.6 / 48.3 & 17.2 / 18.0 & 20.3 / 20.9 \\
+Baseline MLP   & 49.0 / 50.5 & 48.7 / 48.2 & 17.1 / 18.1 & 20.4 / 20.5 \\
+Random graph   & 49.9 / 51.2 & 49.1 / 48.3 & 17.1 / 18.4 & 20.3 / 20.6 \\
+Flat graph     & 49.0 / 50.4 & 48.5 / 48.8 & 17.4 / 18.5 & 20.1 / 20.6 \\
+Retrieved graph& 49.6 / 50.7 & 49.0 / 48.7 & 17.2 / 18.2 & 20.4 / 20.8 \\
+Oracle graph   & --          & 49.3 / 48.4 & 17.9 / 18.5 & 20.0 / 21.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Long descriptions: graphs still do not help}
+\label{sec:res-long}
+
+COCO captions are short, so CLIP may already capture everything a caption graph contains. Long descriptions are a
+harder test: CLIP truncates them at 77 tokens, so a graph built from the full text could add unseen information. On
+Urban1K, our parser extracts 24.3 nodes and 14.5 relation triples per description (vs.\ 2.95 nodes and 0.38 edges on COCO).
+We compare five text representations: the full description (truncated at the model's limit), the mean of per-sentence
+embeddings, the mean of graph node and triple embeddings, and fusions $\mathrm{norm}(0.5\,\text{full} + 0.5\,X)$.
+Sentence averaging is the key control, because it also reads the whole text but has no explicit structure.
+
+Table~\ref{tab:long} shows that adding the graph \emph{lowers} R@1 for all three models. A paired bootstrap over queries
+gives full+graph minus full+sentences $= -5.5$ [$-6.8$, $-4.1$] R@1 for CLIP B/32 and $-1.7$ [$-3.1$, $-0.3$] for
+Long-CLIP. When the fusion weight is tuned on one half of the data and tested on the other, the selected weight on the
+full-text embedding is 0.7--1.0, i.e.\ the graph receives little or no weight. The graphs are
+informative (the correct graph beats a random one by 9--20 R@1), but this information is already present in CLIP's
+truncated embedding. In contrast, Long-CLIP, which is fine-tuned to read 248 tokens, improves on its base model CLIP
+B/16 by +11.6/+26.0 R@1. Our Long-CLIP numbers are close to those reported in~\cite{zhang2024longclip}, which checks the
+implementation. This pilot covers only training-free fusion; a trained graph-to-region matcher is not ruled out.
+
+\begin{table}[t]
+\centering
+\caption{Urban1K long-text retrieval, R@1 (i2t / t2i), 1K gallery, no training. Fusion weight 0.5.}
+\label{tab:long}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Text representation & CLIP B/32 & CLIP B/16 & Long-CLIP-B \\
+\midrule
+Full description      & \textbf{61.2} / \textbf{46.9} & \textbf{67.7} / \textbf{53.4} & \textbf{79.3} / 79.4 \\
+Graph only            & 26.3 / \phantom{0}8.0 & 26.9 / \phantom{0}8.5 & 34.8 / 31.3 \\
+Full + sentences      & 60.7 / 43.7 & 65.1 / 49.6 & 76.2 / \textbf{80.4} \\
+Full + graph          & 53.2 / 40.3 & 59.5 / 43.9 & 75.3 / 77.9 \\
+Full + random graph   & 45.0 / 29.6 & 51.0 / 31.5 & 56.6 / 56.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Distillation: strong in-domain, weak under transfer}
+\label{sec:res-distill}
+
+Table~\ref{tab:distill} gives the main result. EfficientNet-B0 retains 75\% (i2t) and 88\% (t2i) of CLIP's COCO R@1
+with 15$\times$ fewer parameters, 11$\times$ fewer FLOPs and 2.7$\times$ lower CPU latency. MobileNetV3-S retains 59/66\%
+with 43$\times$ fewer parameters and is 13$\times$ faster. TinyCLIP is better at i2t; EfficientNet-B0 is slightly ahead at
+COCO t2i, which reflects its in-domain training rather than a better method.
+
+\begin{table}[t]
+\centering
+\caption{Distilled students vs.\ CLIP. R@1, 5-caption protocol, mean $\pm$ std over 3 seeds. Params, GFLOPs and
+CPU latency (ms, batch 1, ONNX Runtime) are for the image tower.}
+\label{tab:distill}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{COCO} & \multicolumn{2}{c}{Flickr30k (transfer)} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Image tower & i2t & t2i & i2t & t2i & Params & ms \\
+\midrule
+CLIP ViT-B/32 & 69.0 & 48.8 & 78.8 & 58.8 & 87.9M & 27.1 \\
+TinyCLIP-8M$^\dagger$ & 59.6 & 41.3 & 61.9 & 42.6 & 8.3M & -- \\
+EffNet-B0 & 51.7\pmm{0.5} & 43.0\pmm{0.1} & 38.0\pmm{1.4} & 32.6\pmm{0.4} & 5.8M & 9.9 \\
+MobileNetV3-S & 40.5\pmm{0.6} & 32.4\pmm{0.2} & 26.9\pmm{0.9} & 21.4\pmm{0.0} & 2.0M & 2.1 \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^\dagger$Own text tower, trained on 15M YFCC pairs, zero-shot on both datasets.}
+\end{tabular}
+\end{table}
+
+\textbf{Loss ablation} (MobileNetV3-S, COCO i2t/t2i R@1): $\mathcal{L}_{cos}$ alone 25.1/22.0 (1 seed);
+$\mathcal{L}_{con}$ alone 39.6/31.6; $\mathcal{L}_{cos}{+}\mathcal{L}_{con}$ 40.5/32.4; all three 40.5/32.4 (3 seeds each).
+Most of the benefit therefore comes from aligning the student to CLIP's \emph{text} space. A $\mathcal{L}_{con}$-only
+student lies far from CLIP's image embeddings (mean cosine 0.30) yet retrieves almost as well. $\mathcal{L}_{sim}$ adds
+nothing on COCO and a small, consistent gain on Flickr30k (+1.9/+0.8 R@1), which is tentative with 3 seeds.
+
+\textbf{Transfer.} On Flickr30k the students keep only 48/55\% (EfficientNet-B0) and 34/36\% (MobileNetV3-S) of CLIP's
+R@1, against 79/72\% for zero-shot TinyCLIP. Fig.~\ref{fig:transfer} tests two explanations with MobileNetV3-S (3 seeds
+per point). More COCO data helps both datasets and has not levelled off by 20K images, but the COCO--Flickr gap does not
+shrink (i2t: 20, 23 and 25 points at 5K, 10K and 20K). Adding web images from CC3M (hollow markers) helps transfer more
+than in-domain accuracy (20K COCO + 20K CC3M: Flickr30k retention 38/39\%, COCO unchanged), but the effect is modest. The
+weak transfer is therefore only partly explained by data size and variety.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_transfer.pdf}
+\caption{MobileNetV3-S: share of CLIP's R@1 retained vs.\ COCO training images. Filled markers: COCO only. Hollow
+markers: plus an equal number of CC3M web images. Dotted line: TinyCLIP on Flickr30k.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{Cascade and a fully small model}
+\label{sec:res-cascade}
+
+Table~\ref{tab:cascade} shows that a weak student is still a good shortlister. On COCO, MobileNetV3-S keeps the correct
+image in its top 20 for 90\% of queries, and CLIP re-ranking recovers 99\% of CLIP's t2i R@1 (student alone: 67\%) at
+0.03$\times$ the image-encoder FLOPs and 0.10$\times$ the measured CPU latency. Under transfer, shortlist recall drops
+(70\% at $K{=}20$ on Flickr30k), so a larger $K$ is needed: $K{=}50$ recovers 95--98\%. The saving applies to one-off
+text-to-image queries when the gallery's CLIP embeddings are not precomputed; it does not apply to image-to-text.
+
+\begin{table}[t]
+\centering
+\caption{Cascade (text-to-image). Recall@$K$ of the student shortlist, cascade R@1 as \% of CLIP (CLIP alone: COCO 48.8,
+Flickr30k 58.8) and image-encoder GFLOPs relative to CLIP alone. Mean over 3 seeds.}
+\label{tab:cascade}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{2}{c}{COCO} & \multicolumn{2}{c}{Flickr30k} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Student & $K$ & R@$K$ & \% CLIP & R@$K$ & \% CLIP & FLOPs \\
+\midrule
+\multirow{3}{*}{MobileNetV3-S} & 20  & 90.4 & 99  & 70.2 & 86 & 0.03$\times$ \\
+                               & 50  & 97.2 & 100 & 83.5 & 95 & 0.06$\times$ \\
+                               & 100 & 98.9 & 100 & 91.0 & 98 & 0.11$\times$ \\
+\midrule
+\multirow{3}{*}{EffNet-B0}     & 20  & 95.1 & 101 & 81.6 & 95 & 0.11$\times$ \\
+                               & 50  & 98.8 & 100 & 90.8 & 98 & 0.14$\times$ \\
+                               & 100 & 99.5 & 100 & 95.3 & 99 & 0.19$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Fully small model.} Replacing CLIP's text tower with our text student, while keeping CLIP's image tower, retains
+91/96\% of CLIP's COCO R@1 but only 67/66\% on Flickr30k. Combined with MobileNetV3-S, the whole two-tower model has
+19.6M parameters (7.7$\times$ smaller than CLIP's 151.3M) and retains 41/53\% on COCO and 20/23\% on Flickr30k (single
+seed). The text student is therefore usable in-domain but compounds the transfer loss.
+
+% ---------------------------------------------------------------------------
+\section{Discussion and Limitations}
+
+The two parts of the study point the same way: CLIP's embedding already encodes most of what explicit structure offers,
+and gains come from changing \emph{what the encoder itself learns} (native long-text training in Long-CLIP; alignment to
+CLIP's text space in distillation), not from vectors appended afterwards. Limitations: experiments use one teacher
+(CLIP ViT-B/32), at most 40K training images for the image students, and one laptop; COCO uses our own random 1K splits; the new experiments
+(text student, Urban1K pilot) use a single run; the graph tests use 5K images and shallow fusion; and the cost savings
+of the cascade depend on the deployment scenario (they vanish if the gallery's CLIP embeddings are stored).
+
+% ---------------------------------------------------------------------------
+\section{Conclusion and Future Work}
+
+Graph augmentation did not improve CLIP retrieval in any of our controlled settings, with short or long text, while
+cached-teacher distillation plus a CLIP re-ranking cascade gave a practical efficiency gain: 99\% of CLIP's COCO t2i R@1
+at 3\% of the image-encoder FLOPs. The main open problem is transfer. As future work we plan
+(i) \emph{long-text distillation}: using Long-CLIP as the teacher and long captions such as ShareGPT4V~\cite{chen2023sharegpt4v}
+to train small long-text students, evaluated on Urban1K and used as the first stage of the cascade;
+(ii) larger and more varied training data, with multiple seeds and a same-size COCO-only control, to close the transfer
+gap; (iii) standard Karpathy splits and comparison with MobileCLIP~\cite{vasu2024mobileclip}; and (iv) measured
+end-to-end latency on a mobile device.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

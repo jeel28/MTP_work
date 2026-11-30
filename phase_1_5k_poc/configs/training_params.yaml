@@ -1,0 +1,66 @@
+# Global Training Parameters for Phase 1
+# Used by ALL training scripts
+
+# ============================================================================
+# DEVICE & COMPUTE
+# ============================================================================
+device: 'mps'  # Apple Silicon: 'mps', GPU: 'cuda', CPU: 'cpu'
+mixed_precision: false  # Enable for faster training
+seed: 42  # Reproducibility
+
+# ============================================================================
+# TRAINING HYPERPARAMETERS
+# ============================================================================
+num_epochs: 20
+batch_size: 32
+learning_rate: 0.0001
+weight_decay: 0.05
+warmup_epochs: 1
+scheduler: 'cosine'  # 'cosine' or 'linear'
+
+# ============================================================================
+# DATASET
+# ============================================================================
+dataset: 'coco'
+split: 'val2014'
+num_images: 5000
+image_size: 224
+train_test_split: 0.8  # 80% train, 20% test (on 5K = 4000 train, 1000 test)
+
+# ============================================================================
+# DATA AUGMENTATION
+# ============================================================================
+augmentation:
+  enabled: true
+  random_crop: true
+  random_flip: true
+  color_jitter: 0.2
+  gaussian_blur: false
+
+# ============================================================================
+# LOGGING & CHECKPOINTS
+# ============================================================================
+log_dir: 'logs'
+results_dir: 'results'
+models_dir: 'results/trained_models'
+save_checkpoints: true
+checkpoint_interval: 1  # Save every N epochs
+log_interval: 10  # Log metrics every N batches
+early_stopping: true
+early_stopping_patience: 3
+
+# ============================================================================
+# VALIDATION
+# ============================================================================
+validation_interval: 1  # Validate every N epochs
+compute_flops: true  # Measure FLOPs during evaluation
+compute_parameters: true  # Count model parameters
+
+# ============================================================================
+# GRAPH-SPECIFIC (for scripts 3, 5, 7)
+# ============================================================================
+use_graphs: false  # Set to true in graph training scripts
+graph_kb_path: '../data/knowledge_base.pkl'
+graph_fusion_type: 'linear'  # 'linear', 'attention', 'cross_attention'
+graph_dropout: 0.1
+num_retrieved_graphs: 5

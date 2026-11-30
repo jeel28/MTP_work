@@ -1,0 +1,77 @@
+{
+  "onnxruntime": "1.31.1",
+  "models": {
+    "CLIP ViT-B/32 (teacher)": {
+      "onnx_max_abs_diff_vs_torch": 1.4901161193847656e-06,
+      "onnx_file_MB": 351.566987,
+      "latency_ms": {
+        "cpu_ort_bs1": {
+          "median": 27.05260399989129,
+          "p05": 26.631772849941626,
+          "p95": 27.786522550377413,
+          "per_image_median": 27.05260399989129,
+          "img_per_s": 36.965018229077636
+        },
+        "cpu_ort_bs32": {
+          "median": 714.9717090001104,
+          "p05": 708.8900274499338,
+          "p95": 729.1779420002968,
+          "per_image_median": 22.34286590625345,
+          "img_per_s": 44.757015693323126
+        }
+      },
+      "speedup_vs_clip_x": {
+        "cpu_ort_bs1": 1.0,
+        "cpu_ort_bs32": 1.0
+      }
+    },
+    "EfficientNet-B0 (student)": {
+      "onnx_max_abs_diff_vs_torch": 1.7136335372924805e-07,
+      "onnx_file_MB": 23.278123,
+      "latency_ms": {
+        "cpu_ort_bs1": {
+          "median": 9.916167000028508,
+          "p05": 9.137687649672444,
+          "p95": 10.88758909986609,
+          "per_image_median": 9.916167000028508,
+          "img_per_s": 100.84541738729541
+        },
+        "cpu_ort_bs32": {
+          "median": 189.56737550024627,
+          "p05": 187.5542749998658,
+          "p95": 210.07437674961693,
+          "per_image_median": 5.923980484382696,
+          "img_per_s": 168.80541768094704
+        }
+      },
+      "speedup_vs_clip_x": {
+        "cpu_ort_bs1": 2.7281311417822547,
+        "cpu_ort_bs32": 3.771596811494505
+      }
+    },
+    "MobileNetV3-Small (student)": {
+      "onnx_max_abs_diff_vs_torch": 1.9371509552001953e-07,
+      "onnx_file_MB": 8.159271,
+      "latency_ms": {
+        "cpu_ort_bs1": {
+          "median": 2.0593960002770473,
+          "p05": 1.9328463501096849,
+          "p95": 2.249427049764563,
+          "per_image_median": 2.0593960002770473,
+          "img_per_s": 485.5792668653681
+        },
+        "cpu_ort_bs32": {
+          "median": 41.955354000037914,
+          "p05": 41.126856250093624,
+          "p95": 43.21182485036843,
+          "per_image_median": 1.3111048125011848,
+          "img_per_s": 762.7155285108804
+        }
+      },
+      "speedup_vs_clip_x": {
+        "cpu_ort_bs1": 13.136183617066337,
+        "cpu_ort_bs32": 17.041250778135833
+      }
+    }
+  }
+}

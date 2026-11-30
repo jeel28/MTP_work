@@ -1,0 +1,32 @@
+device mps
+shard 0: 5046 items, total kept 5046, skipped 0, 4s
+shard 1: 5046 items, total kept 10092, skipped 0, 8s
+images (10000, 3, 224, 224) torch.uint8; example caption: "a river has burst it 's banks and has spread out onto arable farmland alongside"
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 39652.56it/s]
+
+cc3m captions:   0%|          | 0/20 [00:00<?, ?it/s]
+cc3m captions:   5%|▌         | 1/20 [00:00<00:15,  1.23it/s]
+cc3m captions:  10%|█         | 2/20 [00:01<00:13,  1.37it/s]
+cc3m captions:  15%|█▌        | 3/20 [00:02<00:13,  1.27it/s]
+cc3m captions:  20%|██        | 4/20 [00:03<00:12,  1.24it/s]
+cc3m captions:  25%|██▌       | 5/20 [00:03<00:11,  1.30it/s]
+cc3m captions:  30%|███       | 6/20 [00:04<00:10,  1.28it/s]
+cc3m captions:  35%|███▌      | 7/20 [00:05<00:09,  1.32it/s]
+cc3m captions:  40%|████      | 8/20 [00:06<00:09,  1.27it/s]
+cc3m captions:  45%|████▌     | 9/20 [00:07<00:09,  1.17it/s]
+cc3m captions:  50%|█████     | 10/20 [00:07<00:08,  1.22it/s]
+cc3m captions:  55%|█████▌    | 11/20 [00:08<00:07,  1.23it/s]
+cc3m captions:  60%|██████    | 12/20 [00:09<00:06,  1.28it/s]
+cc3m captions:  65%|██████▌   | 13/20 [00:10<00:05,  1.21it/s]
+cc3m captions:  70%|███████   | 14/20 [00:11<00:04,  1.29it/s]
+cc3m captions:  75%|███████▌  | 15/20 [00:11<00:03,  1.25it/s]
+cc3m captions:  80%|████████  | 16/20 [00:12<00:03,  1.27it/s]
+cc3m captions:  85%|████████▌ | 17/20 [00:13<00:02,  1.28it/s]
+cc3m captions:  90%|█████████ | 18/20 [00:14<00:01,  1.23it/s]
+cc3m captions:  95%|█████████▌| 19/20 [00:15<00:00,  1.22it/s]
+cc3m captions: 100%|██████████| 20/20 [00:15<00:00,  1.42it/s]
+cc3m captions: 100%|██████████| 20/20 [00:15<00:00,  1.28it/s]
+CLIP teacher embeddings done in 58s
+saved ~/mtp_cache/cc3m_10000.pt (1.63 GB) | CLIP image-caption cosine mean 0.289 (COCO is about 0.30) | total 70s

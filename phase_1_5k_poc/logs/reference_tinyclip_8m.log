@@ -1,0 +1,24 @@
+device mps | model wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M
+
+Loading weights:   0%|          | 0/222 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 222/222 [00:00<00:00, 9265.12it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+image size SizeDict(height=None, width=None, longest_edge=None, shortest_edge=224, max_height=None, max_width=None) | crop SizeDict(height=224, width=224, longest_edge=None, shortest_edge=None, max_height=None, max_width=None) | mean [0.48145466, 0.4578275, 0.40821073] | std [0.26862954, 0.26130258, 0.27577711]
+images (5000, 3, 224, 224) | captions 5000
+embeddings (5000, 512) (5000, 512)
+
+TEST (10 splits x 1000 images, first caption)
+  i2t_r1: 44.56 +- 1.31
+  i2t_r5: 75.39 +- 0.84
+  i2t_r10: 87.30 +- 0.76
+  t2i_r1: 39.94 +- 1.06
+  t2i_r5: 71.50 +- 1.02
+  t2i_r10: 83.41 +- 0.79
+
+image tower: 8.28M params, 33.1 MB fp32, 3.18 GFLOPs/img; text tower: 15.17M params
+  cpu bs= 1: median    15.27 ms =   15.27 ms/img
+  cpu bs=32: median   210.88 ms =    6.59 ms/img
+  mps bs= 1: median     6.39 ms =    6.39 ms/img
+  mps bs=32: median    91.82 ms =    2.87 ms/img
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/reference_tinyclip_8m.json

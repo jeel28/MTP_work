@@ -1,0 +1,53 @@
+device mps
+shard 0: 5046 items, total kept 5046, skipped 0, 3s
+shard 1: 5046 items, total kept 10092, skipped 0, 6s
+shard 2: 5046 items, total kept 15138, skipped 0, 9s
+shard 3: 5046 items, total kept 20184, skipped 0, 12s
+images (20000, 3, 224, 224) torch.uint8; example caption: "a river has burst it 's banks and has spread out onto arable farmland alongside"
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 29316.37it/s]
+
+cc3m captions:   0%|          | 0/40 [00:00<?, ?it/s]
+cc3m captions:   2%|▎         | 1/40 [00:00<00:31,  1.22it/s]
+cc3m captions:   5%|▌         | 2/40 [00:01<00:27,  1.37it/s]
+cc3m captions:   8%|▊         | 3/40 [00:02<00:29,  1.27it/s]
+cc3m captions:  10%|█         | 4/40 [00:03<00:28,  1.25it/s]
+cc3m captions:  12%|█▎        | 5/40 [00:03<00:26,  1.30it/s]
+cc3m captions:  15%|█▌        | 6/40 [00:04<00:26,  1.28it/s]
+cc3m captions:  18%|█▊        | 7/40 [00:05<00:24,  1.32it/s]
+cc3m captions:  20%|██        | 8/40 [00:06<00:25,  1.27it/s]
+cc3m captions:  22%|██▎       | 9/40 [00:07<00:26,  1.17it/s]
+cc3m captions:  25%|██▌       | 10/40 [00:07<00:24,  1.22it/s]
+cc3m captions:  28%|██▊       | 11/40 [00:08<00:23,  1.24it/s]
+cc3m captions:  30%|███       | 12/40 [00:09<00:21,  1.29it/s]
+cc3m captions:  32%|███▎      | 13/40 [00:10<00:22,  1.22it/s]
+cc3m captions:  35%|███▌      | 14/40 [00:11<00:20,  1.29it/s]
+cc3m captions:  38%|███▊      | 15/40 [00:11<00:19,  1.26it/s]
+cc3m captions:  40%|████      | 16/40 [00:12<00:18,  1.27it/s]
+cc3m captions:  42%|████▎     | 17/40 [00:13<00:17,  1.29it/s]
+cc3m captions:  45%|████▌     | 18/40 [00:14<00:17,  1.26it/s]
+cc3m captions:  48%|████▊     | 19/40 [00:15<00:16,  1.24it/s]
+cc3m captions:  50%|█████     | 20/40 [00:15<00:16,  1.22it/s]
+cc3m captions:  52%|█████▎    | 21/40 [00:16<00:14,  1.27it/s]
+cc3m captions:  55%|█████▌    | 22/40 [00:17<00:14,  1.23it/s]
+cc3m captions:  57%|█████▊    | 23/40 [00:18<00:13,  1.22it/s]
+cc3m captions:  60%|██████    | 24/40 [00:19<00:13,  1.18it/s]
+cc3m captions:  62%|██████▎   | 25/40 [00:20<00:12,  1.17it/s]
+cc3m captions:  65%|██████▌   | 26/40 [00:20<00:11,  1.25it/s]
+cc3m captions:  68%|██████▊   | 27/40 [00:21<00:11,  1.17it/s]
+cc3m captions:  70%|███████   | 28/40 [00:22<00:10,  1.17it/s]
+cc3m captions:  72%|███████▎  | 29/40 [00:23<00:09,  1.22it/s]
+cc3m captions:  75%|███████▌  | 30/40 [00:24<00:08,  1.22it/s]
+cc3m captions:  78%|███████▊  | 31/40 [00:25<00:07,  1.14it/s]
+cc3m captions:  80%|████████  | 32/40 [00:26<00:06,  1.16it/s]
+cc3m captions:  82%|████████▎ | 33/40 [00:26<00:06,  1.14it/s]
+cc3m captions:  85%|████████▌ | 34/40 [00:27<00:05,  1.15it/s]
+cc3m captions:  88%|████████▊ | 35/40 [00:28<00:04,  1.14it/s]
+cc3m captions:  90%|█████████ | 36/40 [00:29<00:03,  1.19it/s]
+cc3m captions:  92%|█████████▎| 37/40 [00:30<00:02,  1.22it/s]
+cc3m captions:  95%|█████████▌| 38/40 [00:30<00:01,  1.25it/s]
+cc3m captions:  98%|█████████▊| 39/40 [00:31<00:00,  1.35it/s]
+cc3m captions: 100%|██████████| 40/40 [00:31<00:00,  1.26it/s]
+CLIP teacher embeddings done in 116s
+saved ~/mtp_cache/cc3m_20000.pt (3.26 GB) | CLIP image-caption cosine mean 0.289 (COCO is about 0.30) | total 135s

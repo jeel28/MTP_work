@@ -1,0 +1,33 @@
+device mps
+images 5000 | captions 25000 | first caption equals the 1-caption protocol caption for 5000/5000 images
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 42391.45it/s]
+CLIP embeddings (5000, 512) (25000, 512)
+
+--- sanity: 1-caption protocol on CLIP (expect i2t R@1 51.95, t2i R@1 47.86) ---
+CLIP 1-caption (re-computed)       i2t_r1 52.00  i2t_r5 79.75  i2t_r10 89.49  t2i_r1 47.86  t2i_r5 76.45  t2i_r10 86.92
+SANITY CHECK PASSED
+
+--- 5-caption protocol ---
+CLIP ViT-B/32 (teacher)            i2t_r1 68.99  i2t_r5 90.34  i2t_r10 95.30  t2i_r1 48.76  t2i_r5 77.70  t2i_r10 87.87
+mb_all_s0                          i2t_r1 40.25  i2t_r5 72.44  i2t_r10 83.45  t2i_r1 32.56  t2i_r5 65.78  t2i_r10 79.55
+mb_all_s1                          i2t_r1 41.18  i2t_r5 71.84  i2t_r10 83.60  t2i_r1 32.48  t2i_r5 65.66  t2i_r10 79.78
+mb_all_s2                          i2t_r1 40.03  i2t_r5 71.95  i2t_r10 83.83  t2i_r1 32.22  t2i_r5 65.94  t2i_r10 79.65
+mb_cos_con_s0                      i2t_r1 40.64  i2t_r5 71.91  i2t_r10 83.09  t2i_r1 32.23  t2i_r5 65.90  t2i_r10 79.70
+mb_cos_con_s1                      i2t_r1 40.81  i2t_r5 71.04  i2t_r10 83.31  t2i_r1 32.72  t2i_r5 66.15  t2i_r10 79.90
+mb_cos_con_s2                      i2t_r1 40.14  i2t_r5 71.83  i2t_r10 83.15  t2i_r1 32.24  t2i_r5 66.11  t2i_r10 80.12
+mb_con_s0                          i2t_r1 39.05  i2t_r5 69.96  i2t_r10 81.99  t2i_r1 31.29  t2i_r5 64.42  t2i_r10 78.59
+mb_con_s1                          i2t_r1 40.67  i2t_r5 71.04  i2t_r10 82.46  t2i_r1 31.84  t2i_r5 65.42  t2i_r10 79.10
+mb_con_s2                          i2t_r1 39.00  i2t_r5 70.23  i2t_r10 82.44  t2i_r1 31.53  t2i_r5 65.11  t2i_r10 79.03
+mb_cos_s0                          i2t_r1 25.06  i2t_r5 55.23  i2t_r10 69.41  t2i_r1 21.99  t2i_r5 52.25  t2i_r10 68.25
+eb0_all_s0                         i2t_r1 52.05  i2t_r5 82.03  i2t_r10 90.92  t2i_r1 42.99  t2i_r5 76.47  t2i_r10 87.68
+eb0_all_s1                         i2t_r1 51.92  i2t_r5 81.90  i2t_r10 90.56  t2i_r1 43.10  t2i_r5 76.74  t2i_r10 87.81
+eb0_all_s2                         i2t_r1 51.16  i2t_r5 81.81  i2t_r10 91.01  t2i_r1 43.02  t2i_r5 76.22  t2i_r10 87.57
+
+Loading weights:   0%|          | 0/222 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 222/222 [00:00<00:00, 5494.88it/s]
+TinyCLIP ViT-8M/16 (zero-shot)     i2t_r1 59.59  i2t_r5 85.33  i2t_r10 92.80  t2i_r1 41.26  t2i_r5 72.30  t2i_r10 83.87
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/fivecap_results.json

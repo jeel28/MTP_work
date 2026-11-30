@@ -1,0 +1,23 @@
+device mps
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 32792.46it/s]
+train2014 images available locally with >=5 captions: 28759
+
+eval images (from zip):   0%|          | 0/79 [00:00<?, ?it/s]
+eval images (from zip):   1%|▏         | 1/79 [01:27<1:53:08, 87.04s/it]
+eval images (from zip):  11%|█▏        | 9/79 [01:27<08:13,  7.05s/it]  
+eval images (from zip):  22%|██▏       | 17/79 [01:27<03:10,  3.07s/it]
+eval images (from zip):  32%|███▏      | 25/79 [01:28<01:32,  1.71s/it]
+eval images (from zip):  42%|████▏     | 33/79 [01:28<00:48,  1.06s/it]
+eval images (from zip):  52%|█████▏    | 41/79 [01:28<00:26,  1.43it/s]
+eval images (from zip):  62%|██████▏   | 49/79 [01:29<00:14,  2.10it/s]
+eval images (from zip):  72%|███████▏  | 57/79 [01:29<00:07,  2.99it/s]
+eval images (from zip):  82%|████████▏ | 65/79 [01:29<00:03,  4.14it/s]
+eval images (from zip):  87%|████████▋ | 69/79 [01:29<00:02,  4.96it/s]
+eval images (from zip):  92%|█████████▏| 73/79 [01:30<00:01,  5.76it/s]
+eval images (from zip):  92%|█████████▏| 73/79 [01:43<00:01,  5.76it/s]
+eval images (from zip): 100%|██████████| 79/79 [02:10<00:00,  1.65s/it]
+[eval] n=5000 152s  cos(new teacher, old teacher): mean 0.9988 min 0.9455
+TOTAL 159s   cache dir: ~/mtp_cache

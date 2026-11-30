@@ -1,0 +1,20 @@
+device mps | model openai/clip-vit-base-patch32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 47039.37it/s]
+image size SizeDict(height=None, width=None, longest_edge=None, shortest_edge=224, max_height=None, max_width=None) | crop SizeDict(height=224, width=224, longest_edge=None, shortest_edge=None, max_height=None, max_width=None) | mean [0.48145466, 0.4578275, 0.40821073] | std [0.26862954, 0.26130258, 0.27577711]
+images (5000, 3, 224, 224) | captions 5000
+embeddings (5000, 512) (5000, 512)
+
+TEST (10 splits x 1000 images, first caption)
+  i2t_r1: 51.95 +- 1.36
+  i2t_r5: 79.72 +- 1.23
+  i2t_r10: 89.48 +- 0.97
+  t2i_r1: 47.86 +- 1.03
+  t2i_r5: 76.45 +- 0.92
+  t2i_r10: 86.92 +- 1.03
+
+image tower: 87.85M params, 351.4 MB fp32, 8.73 GFLOPs/img; text tower: 63.43M params
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/reference_clip_check.json

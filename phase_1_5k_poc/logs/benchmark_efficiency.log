@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 43316.54it/s]
+torch 2.14.0 | cpu threads 8 | devices ['cpu', 'mps']
+
+CLIP ViT-B/32 (teacher): 87.85M params, 351.4 MB fp32, 8.73 GFLOPs/img
+  cpu bs= 1: median    29.95 ms  (p05 29.54, p95 32.08)  =   29.95 ms/img,    33.4 img/s
+  cpu bs=32: median   226.88 ms  (p05 214.30, p95 256.29)  =    7.09 ms/img,   141.0 img/s
+  mps bs= 1: median    11.18 ms  (p05 10.37, p95 12.23)  =   11.18 ms/img,    89.5 img/s
+  mps bs=32: median   136.90 ms  (p05 136.31, p95 137.58)  =    4.28 ms/img,   233.8 img/s
+
+EfficientNet-B0 (student): 5.84M params, 23.4 MB fp32, 0.77 GFLOPs/img
+  cpu bs= 1: median   409.38 ms  (p05 389.29, p95 440.52)  =  409.38 ms/img,     2.4 img/s
+  cpu bs=32: median  6644.12 ms  (p05 6473.09, p95 6800.33)  =  207.63 ms/img,     4.8 img/s
+  mps bs= 1: median    10.45 ms  (p05 10.01, p95 11.58)  =   10.45 ms/img,    95.7 img/s
+  mps bs=32: median   125.99 ms  (p05 124.85, p95 127.02)  =    3.94 ms/img,   254.0 img/s
+
+MobileNetV3-Small (student): 2.04M params, 8.2 MB fp32, 0.11 GFLOPs/img
+  cpu bs= 1: median   114.59 ms  (p05 111.67, p95 136.24)  =  114.59 ms/img,     8.7 img/s
+  cpu bs=32: median  2198.42 ms  (p05 2119.93, p95 2297.11)  =   68.70 ms/img,    14.6 img/s
+  mps bs= 1: median     8.15 ms  (p05 7.67, p95 8.61)  =    8.15 ms/img,   122.6 img/s
+  mps bs=32: median    28.29 ms  (p05 28.17, p95 28.59)  =    0.88 ms/img,  1131.0 img/s
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/efficiency.json

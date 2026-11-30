@@ -1,0 +1,38 @@
+# Data, caches and model weights (too large for GitHub)
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.pkl
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+
+# Environments and installed packages
+.venv/
+venv/
+study_guide/_pylibs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editor / OS / tool files
+.DS_Store
+~$*
+.claude/
+.cursor/
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

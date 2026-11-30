@@ -1,0 +1,72 @@
+{
+  "model": {
+    "name": "clip",
+    "use_graphs": false,
+    "parameters": {
+      "total": 135318529,
+      "trainable": 135318529,
+      "frozen": 0,
+      "trainable_pct": 100.0
+    },
+    "flops": {
+      "image_encoding": 5200000000.0,
+      "text_encoding": 300000000.0,
+      "projection": 300000000.0,
+      "graph_fusion": 0.0,
+      "total_per_sample": 5800000000.0,
+      "batch_size_32": 92800000000.0,
+      "batch_size_5k": 29000000000000.0,
+      "note": "Estimated for clip with batch_size=16"
+    },
+    "memory": {
+      "model_size_mb": 516.1992225646973,
+      "peak_gpu_mb": 0.0,
+      "estimated_gpu_for_5k": 0.0
+    }
+  },
+  "training": {
+    "num_epochs": 2,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "total_training_time_seconds": 10.064085006713867,
+    "epoch_times": [
+      4.39778733253479,
+      3.867244005203247
+    ],
+    "epoch_losses": [
+      2.0797932147979736,
+      2.079473853111267
+    ],
+    "epoch_train_acc": [
+      7.5,
+      6.25
+    ],
+    "epoch_val_acc": [
+      10.0,
+      10.0
+    ],
+    "best_val_acc": 10.0,
+    "best_epoch": 0
+  },
+  "inference": {
+    "inference_time_ms_per_sample": 59.82321500778198,
+    "throughput_samples_per_second": 18.069472387246307,
+    "batch_inference_time_ms": {
+      "batch_16": 885.4713439941406
+    },
+    "total_inference_time_5k": 299116.0750389099
+  },
+  "accuracy": {
+    "top1_accuracy": 10.0,
+    "top5_accuracy": 45.0,
+    "average_loss": 2.079473853111267,
+    "precision": 10.0,
+    "recall": 10.0,
+    "f1_score": 10.0
+  },
+  "timestamps": {
+    "created_at": 1791391025.2443159,
+    "training_start": 1791391026.07241,
+    "training_end": 1791391036.136495
+  }
+}

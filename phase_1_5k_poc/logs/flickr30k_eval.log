@@ -1,0 +1,29 @@
+device mps
+images (1000, 3, 224, 224) torch.uint8 | captions 5000 | e.g. "The man with pierced ears is wearing glasses and an orange hat."
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 47978.99it/s]
+
+--- Flickr30k 1K test ---
+CLIP ViT-B/32 (teacher) 5-cap      i2t_r1 78.80  i2t_r5 94.90  i2t_r10 98.20  t2i_r1 58.76  t2i_r5 83.50  t2i_r10 90.04
+CLIP ViT-B/32 (teacher) 1-cap      i2t_r1 69.60  i2t_r5 90.50  i2t_r10 95.00  t2i_r1 67.20  t2i_r5 89.00  t2i_r10 93.80
+PLAUSIBILITY (CLIP i2t R@1 in 70-90, t2i R@1 in 50-70): OK
+mb_all_s0 5-cap                    i2t_r1 27.70  i2t_r5 50.00  i2t_r10 60.60  t2i_r1 21.44  t2i_r5 46.26  t2i_r10 58.48
+mb_all_s1 5-cap                    i2t_r1 26.00  i2t_r5 50.50  i2t_r10 61.40  t2i_r1 21.36  t2i_r5 46.36  t2i_r10 59.08
+mb_all_s2 5-cap                    i2t_r1 27.10  i2t_r5 50.50  i2t_r10 61.60  t2i_r1 21.40  t2i_r5 46.52  t2i_r10 59.12
+mb_cos_con_s0 5-cap                i2t_r1 25.30  i2t_r5 49.00  i2t_r10 60.60  t2i_r1 20.46  t2i_r5 44.44  t2i_r10 56.60
+mb_cos_con_s1 5-cap                i2t_r1 25.40  i2t_r5 48.70  i2t_r10 60.90  t2i_r1 20.48  t2i_r5 45.20  t2i_r10 57.88
+mb_cos_con_s2 5-cap                i2t_r1 24.40  i2t_r5 50.20  i2t_r10 62.10  t2i_r1 20.96  t2i_r5 45.36  t2i_r10 57.18
+mb_con_s0 5-cap                    i2t_r1 25.70  i2t_r5 48.90  i2t_r10 60.90  t2i_r1 19.48  t2i_r5 44.06  t2i_r10 55.88
+mb_con_s1 5-cap                    i2t_r1 25.20  i2t_r5 49.50  i2t_r10 59.80  t2i_r1 19.70  t2i_r5 44.70  t2i_r10 56.66
+mb_con_s2 5-cap                    i2t_r1 24.50  i2t_r5 49.60  i2t_r10 61.60  t2i_r1 20.08  t2i_r5 43.34  t2i_r10 55.70
+mb_cos_s0 5-cap                    i2t_r1 16.20  i2t_r5 36.40  i2t_r10 46.90  t2i_r1 14.34  t2i_r5 35.26  t2i_r10 46.58
+eb0_all_s0 5-cap                   i2t_r1 39.60  i2t_r5 64.00  i2t_r10 74.20  t2i_r1 32.54  t2i_r5 60.82  t2i_r10 71.74
+eb0_all_s1 5-cap                   i2t_r1 37.50  i2t_r5 64.90  i2t_r10 74.10  t2i_r1 33.00  t2i_r5 61.20  t2i_r10 72.62
+eb0_all_s2 5-cap                   i2t_r1 37.00  i2t_r5 63.30  i2t_r10 75.00  t2i_r1 32.28  t2i_r5 61.28  t2i_r10 72.10
+
+Loading weights:   0%|          | 0/222 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 222/222 [00:00<00:00, 6386.26it/s]
+TinyCLIP ViT-8M/16 5-cap           i2t_r1 61.90  i2t_r5 86.20  i2t_r10 92.10  t2i_r1 42.58  t2i_r5 71.54  t2i_r10 80.90
+
+saved graph_rag_blip/phase_1_5k_poc/results/distill/flickr30k_results.json

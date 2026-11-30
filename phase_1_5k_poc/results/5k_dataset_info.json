@@ -1,0 +1,18 @@
+{
+  "num_images": 5000,
+  "num_captions": 25022,
+  "num_unique_captions": 24846,
+  "image_size": 224,
+  "split": "val2014",
+  "caption_stats": {
+    "avg_length": 10.447925825273758,
+    "min_length": 6,
+    "max_length": 47,
+    "std_length": 2.3638165708629475
+  },
+  "split_info": {
+    "total": 5000,
+    "train": 4000,
+    "test": 1000
+  }
+}

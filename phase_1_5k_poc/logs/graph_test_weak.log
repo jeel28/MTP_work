@@ -1,0 +1,180 @@
+mobilenet_v3_small seed 0 baseline_head         i2t R@1 16.70  R@5 46.50  t2i R@1 16.70
+mobilenet_v3_small seed 0 baseline_mlp          i2t R@1 17.20  R@5 46.00  t2i R@1 17.30
+mobilenet_v3_small seed 0 graph_random          i2t R@1 17.60  R@5 47.20  t2i R@1 19.20
+mobilenet_v3_small seed 0 graph_flat            i2t R@1 17.80  R@5 47.10  t2i R@1 17.90
+mobilenet_v3_small seed 0 graph_retrieved       i2t R@1 17.50  R@5 47.10  t2i R@1 18.90
+mobilenet_v3_small seed 0 graph_retrieved_clip  i2t R@1 17.30  R@5 47.10  t2i R@1 18.90
+mobilenet_v3_small seed 0 graph_oracle          i2t R@1 18.80  R@5 48.70  t2i R@1 19.70
+mobilenet_v3_small seed 1 baseline_head         i2t R@1 17.30  R@5 45.60  t2i R@1 18.60
+mobilenet_v3_small seed 1 baseline_mlp          i2t R@1 15.70  R@5 44.70  t2i R@1 18.70
+mobilenet_v3_small seed 1 graph_random          i2t R@1 15.30  R@5 44.00  t2i R@1 17.00
+mobilenet_v3_small seed 1 graph_flat            i2t R@1 16.40  R@5 46.70  t2i R@1 18.40
+mobilenet_v3_small seed 1 graph_retrieved       i2t R@1 15.20  R@5 44.50  t2i R@1 16.90
+mobilenet_v3_small seed 1 graph_retrieved_clip  i2t R@1 14.40  R@5 44.80  t2i R@1 17.30
+mobilenet_v3_small seed 1 graph_oracle          i2t R@1 16.60  R@5 43.20  t2i R@1 16.70
+mobilenet_v3_small seed 2 baseline_head         i2t R@1 16.10  R@5 43.40  t2i R@1 17.00
+mobilenet_v3_small seed 2 baseline_mlp          i2t R@1 17.80  R@5 47.40  t2i R@1 19.70
+mobilenet_v3_small seed 2 graph_random          i2t R@1 15.20  R@5 47.30  t2i R@1 16.80
+mobilenet_v3_small seed 2 graph_flat            i2t R@1 18.50  R@5 46.70  t2i R@1 18.40
+mobilenet_v3_small seed 2 graph_retrieved       i2t R@1 15.10  R@5 47.30  t2i R@1 16.80
+mobilenet_v3_small seed 2 graph_retrieved_clip  i2t R@1 16.40  R@5 44.40  t2i R@1 15.80
+mobilenet_v3_small seed 2 graph_oracle          i2t R@1 17.30  R@5 48.50  t2i R@1 18.10
+mobilenet_v3_small seed 3 baseline_head         i2t R@1 16.00  R@5 44.90  t2i R@1 18.10
+mobilenet_v3_small seed 3 baseline_mlp          i2t R@1 16.80  R@5 45.40  t2i R@1 17.00
+mobilenet_v3_small seed 3 graph_random          i2t R@1 16.00  R@5 45.10  t2i R@1 17.90
+mobilenet_v3_small seed 3 graph_flat            i2t R@1 16.20  R@5 44.00  t2i R@1 17.60
+mobilenet_v3_small seed 3 graph_retrieved       i2t R@1 16.20  R@5 44.50  t2i R@1 18.00
+mobilenet_v3_small seed 3 graph_retrieved_clip  i2t R@1 16.30  R@5 45.30  t2i R@1 18.20
+mobilenet_v3_small seed 3 graph_oracle          i2t R@1 18.10  R@5 45.20  t2i R@1 17.40
+mobilenet_v3_small seed 4 baseline_head         i2t R@1 18.30  R@5 46.90  t2i R@1 19.80
+mobilenet_v3_small seed 4 baseline_mlp          i2t R@1 16.30  R@5 42.80  t2i R@1 15.30
+mobilenet_v3_small seed 4 graph_random          i2t R@1 18.70  R@5 47.90  t2i R@1 19.40
+mobilenet_v3_small seed 4 graph_flat            i2t R@1 18.40  R@5 45.80  t2i R@1 19.50
+mobilenet_v3_small seed 4 graph_retrieved       i2t R@1 18.50  R@5 48.00  t2i R@1 19.10
+mobilenet_v3_small seed 4 graph_retrieved_clip  i2t R@1 17.20  R@5 45.80  t2i R@1 20.50
+mobilenet_v3_small seed 4 graph_oracle          i2t R@1 18.70  R@5 45.10  t2i R@1 18.70
+mobilenet_v3_small seed 5 baseline_head         i2t R@1 20.30  R@5 49.20  t2i R@1 20.40
+mobilenet_v3_small seed 5 baseline_mlp          i2t R@1 20.70  R@5 48.40  t2i R@1 21.30
+mobilenet_v3_small seed 5 graph_random          i2t R@1 19.70  R@5 48.30  t2i R@1 20.60
+mobilenet_v3_small seed 5 graph_flat            i2t R@1 19.00  R@5 46.50  t2i R@1 19.70
+mobilenet_v3_small seed 5 graph_retrieved       i2t R@1 20.00  R@5 48.00  t2i R@1 20.60
+mobilenet_v3_small seed 5 graph_retrieved_clip  i2t R@1 21.00  R@5 49.30  t2i R@1 20.30
+mobilenet_v3_small seed 5 graph_oracle          i2t R@1 19.50  R@5 48.60  t2i R@1 21.20
+mobilenet_v3_small seed 6 baseline_head         i2t R@1 16.70  R@5 46.20  t2i R@1 17.50
+mobilenet_v3_small seed 6 baseline_mlp          i2t R@1 15.90  R@5 46.40  t2i R@1 18.30
+mobilenet_v3_small seed 6 graph_random          i2t R@1 15.90  R@5 46.60  t2i R@1 16.60
+mobilenet_v3_small seed 6 graph_flat            i2t R@1 15.70  R@5 45.70  t2i R@1 17.70
+mobilenet_v3_small seed 6 graph_retrieved       i2t R@1 16.30  R@5 46.70  t2i R@1 16.70
+mobilenet_v3_small seed 6 graph_retrieved_clip  i2t R@1 17.10  R@5 46.80  t2i R@1 17.00
+mobilenet_v3_small seed 6 graph_oracle          i2t R@1 18.30  R@5 47.30  t2i R@1 19.40
+mobilenet_v3_small seed 7 baseline_head         i2t R@1 16.80  R@5 45.70  t2i R@1 15.20
+mobilenet_v3_small seed 7 baseline_mlp          i2t R@1 16.80  R@5 46.00  t2i R@1 17.10
+mobilenet_v3_small seed 7 graph_random          i2t R@1 18.10  R@5 46.40  t2i R@1 19.60
+mobilenet_v3_small seed 7 graph_flat            i2t R@1 16.90  R@5 44.20  t2i R@1 19.30
+mobilenet_v3_small seed 7 graph_retrieved       i2t R@1 18.50  R@5 46.40  t2i R@1 19.40
+mobilenet_v3_small seed 7 graph_retrieved_clip  i2t R@1 18.30  R@5 47.80  t2i R@1 18.90
+mobilenet_v3_small seed 7 graph_oracle          i2t R@1 18.50  R@5 49.00  t2i R@1 19.00
+mobilenet_v3_small seed 8 baseline_head         i2t R@1 16.30  R@5 46.60  t2i R@1 17.90
+mobilenet_v3_small seed 8 baseline_mlp          i2t R@1 16.60  R@5 44.50  t2i R@1 19.20
+mobilenet_v3_small seed 8 graph_random          i2t R@1 17.10  R@5 44.80  t2i R@1 17.70
+mobilenet_v3_small seed 8 graph_flat            i2t R@1 17.30  R@5 46.90  t2i R@1 17.70
+mobilenet_v3_small seed 8 graph_retrieved       i2t R@1 17.20  R@5 44.30  t2i R@1 17.40
+mobilenet_v3_small seed 8 graph_retrieved_clip  i2t R@1 15.80  R@5 46.50  t2i R@1 17.00
+mobilenet_v3_small seed 8 graph_oracle          i2t R@1 16.90  R@5 46.90  t2i R@1 18.00
+mobilenet_v3_small seed 9 baseline_head         i2t R@1 17.30  R@5 45.30  t2i R@1 19.10
+mobilenet_v3_small seed 9 baseline_mlp          i2t R@1 17.00  R@5 45.20  t2i R@1 17.30
+mobilenet_v3_small seed 9 graph_random          i2t R@1 17.60  R@5 46.40  t2i R@1 18.70
+mobilenet_v3_small seed 9 graph_flat            i2t R@1 17.40  R@5 45.50  t2i R@1 18.30
+mobilenet_v3_small seed 9 graph_retrieved       i2t R@1 17.50  R@5 47.10  t2i R@1 18.60
+mobilenet_v3_small seed 9 graph_retrieved_clip  i2t R@1 17.50  R@5 46.30  t2i R@1 19.00
+mobilenet_v3_small seed 9 graph_oracle          i2t R@1 16.70  R@5 44.30  t2i R@1 16.80
+
+================================================================================
+mobilenet_v3_small
+variant                      i2t R@1       i2t R@5       t2i R@1
+baseline_head           17.18±1.22  46.03±1.43  18.03±1.46
+baseline_mlp            17.08±1.34  45.68±1.48  18.12±1.60
+graph_random            17.12±1.43  46.40±1.32  18.35±1.28
+graph_flat              17.36±1.02  45.91±1.04  18.45±0.75
+graph_retrieved         17.20±1.47  46.39±1.36  18.24±1.23
+graph_retrieved_clip    17.13±1.64  46.41±1.38  18.29±1.44
+graph_oracle            17.94±0.95  46.68±1.98  18.50±1.33
+Paired differences (i2t R@1):
+  graph_retrieved_vs_baseline_head         +0.02 ± 1.01  wins 6/10
+  graph_retrieved_vs_baseline_mlp          +0.12 ± 1.30  wins 6/10
+  graph_retrieved_vs_graph_random          +0.08 ± 0.22  wins 5/10
+  graph_retrieved_vs_graph_flat            -0.16 ± 1.30  wins 5/10
+  graph_retrieved_clip_vs_baseline_mlp     +0.05 ± 0.97  wins 6/10
+  graph_oracle_vs_baseline_mlp             +0.86 ± 1.18  wins 7/10
+Retrieval quality (cosine of top-1 retrieved graph to own graph): {'ridge': 0.7788423240184784, 'clip': 0.7204203963279724, 'random': 0.5693108677864075}
+efficientnet_b0 seed 0 baseline_head         i2t R@1 20.10  R@5 51.50  t2i R@1 21.10
+efficientnet_b0 seed 0 baseline_mlp          i2t R@1 21.50  R@5 51.40  t2i R@1 20.70
+efficientnet_b0 seed 0 graph_random          i2t R@1 19.40  R@5 51.50  t2i R@1 20.40
+efficientnet_b0 seed 0 graph_flat            i2t R@1 18.90  R@5 48.60  t2i R@1 19.00
+efficientnet_b0 seed 0 graph_retrieved       i2t R@1 19.50  R@5 51.40  t2i R@1 20.30
+efficientnet_b0 seed 0 graph_retrieved_clip  i2t R@1 19.60  R@5 51.40  t2i R@1 20.30
+efficientnet_b0 seed 0 graph_oracle          i2t R@1 19.60  R@5 51.50  t2i R@1 20.30
+efficientnet_b0 seed 1 baseline_head         i2t R@1 20.20  R@5 51.20  t2i R@1 22.90
+efficientnet_b0 seed 1 baseline_mlp          i2t R@1 20.30  R@5 51.20  t2i R@1 20.40
+efficientnet_b0 seed 1 graph_random          i2t R@1 19.40  R@5 49.00  t2i R@1 19.20
+efficientnet_b0 seed 1 graph_flat            i2t R@1 19.40  R@5 50.80  t2i R@1 19.30
+efficientnet_b0 seed 1 graph_retrieved       i2t R@1 19.80  R@5 50.50  t2i R@1 21.20
+efficientnet_b0 seed 1 graph_retrieved_clip  i2t R@1 19.80  R@5 49.10  t2i R@1 18.90
+efficientnet_b0 seed 1 graph_oracle          i2t R@1 18.40  R@5 50.80  t2i R@1 21.60
+efficientnet_b0 seed 2 baseline_head         i2t R@1 20.90  R@5 52.00  t2i R@1 22.30
+efficientnet_b0 seed 2 baseline_mlp          i2t R@1 18.20  R@5 49.00  t2i R@1 20.90
+efficientnet_b0 seed 2 graph_random          i2t R@1 20.90  R@5 52.20  t2i R@1 23.20
+efficientnet_b0 seed 2 graph_flat            i2t R@1 19.60  R@5 51.70  t2i R@1 21.30
+efficientnet_b0 seed 2 graph_retrieved       i2t R@1 20.70  R@5 51.50  t2i R@1 23.20
+efficientnet_b0 seed 2 graph_retrieved_clip  i2t R@1 20.80  R@5 51.50  t2i R@1 23.40
+efficientnet_b0 seed 2 graph_oracle          i2t R@1 19.30  R@5 51.10  t2i R@1 18.90
+efficientnet_b0 seed 3 baseline_head         i2t R@1 22.40  R@5 52.40  t2i R@1 20.60
+efficientnet_b0 seed 3 baseline_mlp          i2t R@1 21.30  R@5 51.40  t2i R@1 19.90
+efficientnet_b0 seed 3 graph_random          i2t R@1 20.20  R@5 49.70  t2i R@1 18.50
+efficientnet_b0 seed 3 graph_flat            i2t R@1 20.70  R@5 51.40  t2i R@1 22.10
+efficientnet_b0 seed 3 graph_retrieved       i2t R@1 20.10  R@5 49.20  t2i R@1 18.10
+efficientnet_b0 seed 3 graph_retrieved_clip  i2t R@1 19.90  R@5 49.10  t2i R@1 18.00
+efficientnet_b0 seed 3 graph_oracle          i2t R@1 20.40  R@5 52.20  t2i R@1 22.20
+efficientnet_b0 seed 4 baseline_head         i2t R@1 19.90  R@5 49.10  t2i R@1 20.00
+efficientnet_b0 seed 4 baseline_mlp          i2t R@1 20.10  R@5 53.00  t2i R@1 23.60
+efficientnet_b0 seed 4 graph_random          i2t R@1 21.70  R@5 53.30  t2i R@1 20.50
+efficientnet_b0 seed 4 graph_flat            i2t R@1 21.10  R@5 52.30  t2i R@1 22.60
+efficientnet_b0 seed 4 graph_retrieved       i2t R@1 21.90  R@5 53.30  t2i R@1 20.30
+efficientnet_b0 seed 4 graph_retrieved_clip  i2t R@1 21.80  R@5 53.30  t2i R@1 20.30
+efficientnet_b0 seed 4 graph_oracle          i2t R@1 21.40  R@5 51.30  t2i R@1 22.20
+efficientnet_b0 seed 5 baseline_head         i2t R@1 21.00  R@5 51.00  t2i R@1 20.80
+efficientnet_b0 seed 5 baseline_mlp          i2t R@1 22.00  R@5 51.20  t2i R@1 22.50
+efficientnet_b0 seed 5 graph_random          i2t R@1 22.40  R@5 52.30  t2i R@1 22.60
+efficientnet_b0 seed 5 graph_flat            i2t R@1 21.40  R@5 51.60  t2i R@1 22.00
+efficientnet_b0 seed 5 graph_retrieved       i2t R@1 22.40  R@5 52.20  t2i R@1 22.60
+efficientnet_b0 seed 5 graph_retrieved_clip  i2t R@1 22.10  R@5 52.00  t2i R@1 22.90
+efficientnet_b0 seed 5 graph_oracle          i2t R@1 20.50  R@5 54.40  t2i R@1 24.40
+efficientnet_b0 seed 6 baseline_head         i2t R@1 19.60  R@5 51.20  t2i R@1 19.80
+efficientnet_b0 seed 6 baseline_mlp          i2t R@1 20.50  R@5 47.40  t2i R@1 19.50
+efficientnet_b0 seed 6 graph_random          i2t R@1 18.30  R@5 50.40  t2i R@1 20.60
+efficientnet_b0 seed 6 graph_flat            i2t R@1 18.50  R@5 47.80  t2i R@1 19.10
+efficientnet_b0 seed 6 graph_retrieved       i2t R@1 18.40  R@5 50.60  t2i R@1 20.60
+efficientnet_b0 seed 6 graph_retrieved_clip  i2t R@1 18.40  R@5 50.60  t2i R@1 20.50
+efficientnet_b0 seed 6 graph_oracle          i2t R@1 20.30  R@5 51.80  t2i R@1 20.50
+efficientnet_b0 seed 7 baseline_head         i2t R@1 19.80  R@5 51.10  t2i R@1 21.80
+efficientnet_b0 seed 7 baseline_mlp          i2t R@1 20.50  R@5 48.10  t2i R@1 18.00
+efficientnet_b0 seed 7 graph_random          i2t R@1 19.70  R@5 50.90  t2i R@1 20.50
+efficientnet_b0 seed 7 graph_flat            i2t R@1 19.30  R@5 48.30  t2i R@1 18.20
+efficientnet_b0 seed 7 graph_retrieved       i2t R@1 19.80  R@5 50.90  t2i R@1 20.60
+efficientnet_b0 seed 7 graph_retrieved_clip  i2t R@1 19.80  R@5 50.70  t2i R@1 20.60
+efficientnet_b0 seed 7 graph_oracle          i2t R@1 20.50  R@5 51.30  t2i R@1 19.90
+efficientnet_b0 seed 8 baseline_head         i2t R@1 19.20  R@5 50.60  t2i R@1 19.30
+efficientnet_b0 seed 8 baseline_mlp          i2t R@1 19.50  R@5 48.00  t2i R@1 20.00
+efficientnet_b0 seed 8 graph_random          i2t R@1 20.10  R@5 50.30  t2i R@1 21.50
+efficientnet_b0 seed 8 graph_flat            i2t R@1 21.60  R@5 51.80  t2i R@1 21.30
+efficientnet_b0 seed 8 graph_retrieved       i2t R@1 20.20  R@5 50.40  t2i R@1 21.40
+efficientnet_b0 seed 8 graph_retrieved_clip  i2t R@1 20.10  R@5 50.30  t2i R@1 21.40
+efficientnet_b0 seed 8 graph_oracle          i2t R@1 20.70  R@5 49.40  t2i R@1 19.70
+efficientnet_b0 seed 9 baseline_head         i2t R@1 20.20  R@5 51.50  t2i R@1 20.50
+efficientnet_b0 seed 9 baseline_mlp          i2t R@1 20.20  R@5 49.00  t2i R@1 19.10
+efficientnet_b0 seed 9 graph_random          i2t R@1 20.70  R@5 51.00  t2i R@1 19.20
+efficientnet_b0 seed 9 graph_flat            i2t R@1 20.70  R@5 51.80  t2i R@1 21.50
+efficientnet_b0 seed 9 graph_retrieved       i2t R@1 21.20  R@5 51.00  t2i R@1 19.30
+efficientnet_b0 seed 9 graph_retrieved_clip  i2t R@1 21.20  R@5 50.80  t2i R@1 19.40
+efficientnet_b0 seed 9 graph_oracle          i2t R@1 19.20  R@5 49.20  t2i R@1 20.20
+
+================================================================================
+efficientnet_b0
+variant                      i2t R@1       i2t R@5       t2i R@1
+baseline_head           20.33±0.86  51.16±0.84  20.91±1.08
+baseline_mlp            20.41±1.02  49.97±1.79  20.46±1.54
+graph_random            20.28±1.14  51.06±1.23  20.62±1.41
+graph_flat              20.12±1.05  50.61±1.61  20.64±1.49
+graph_retrieved         20.40±1.12  51.10±1.05  20.76±1.40
+graph_retrieved_clip    20.35±1.06  50.88±1.21  20.57±1.58
+graph_oracle            20.03±0.84  51.30±1.38  20.99±1.53
+Paired differences (i2t R@1):
+  graph_retrieved_vs_baseline_head         +0.07 ± 1.23  wins 4/10
+  graph_retrieved_vs_baseline_mlp          -0.01 ± 1.47  wins 5/10
+  graph_retrieved_vs_graph_random          +0.12 ± 0.20  wins 7/10
+  graph_retrieved_vs_graph_flat            +0.28 ± 0.74  wins 7/10
+  graph_retrieved_clip_vs_baseline_mlp     -0.06 ± 1.47  wins 5/10
+  graph_oracle_vs_baseline_mlp             -0.38 ± 1.19  wins 3/10
+Retrieval quality (cosine of top-1 retrieved graph to own graph): {'ridge': 0.782785850763321, 'clip': 0.7204203963279724, 'random': 0.5682758629322052}
+
+Saved graph_rag_blip/phase_1_5k_poc/results/graph_test_weak_backbones_5k.json

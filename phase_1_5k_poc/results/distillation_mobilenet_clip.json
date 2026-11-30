@@ -1,0 +1,22 @@
+{
+  "config": {
+    "epochs": 1,
+    "batch_size": 2,
+    "max_images": 20,
+    "lr": 0.0001,
+    "device": "cpu"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3009095638990402,
+      "teacher_student_cosine_mean": 0.0901847630739212,
+      "teacher_student_top1_match": 5.000000074505806
+    }
+  ],
+  "training_time_seconds": 9.819241046905518,
+  "model_summary": {
+    "student_params": 1485088,
+    "student_size_mb": 5.6651611328125
+  }
+}

@@ -1,0 +1,102 @@
+DATASET:
+  annotations_dir: ./data/coco/annotations
+  data_dir: ./data
+  images_dir: ./data/coco
+  name: coco
+  num_images: 500
+  num_val_samples: 5000
+  split: train
+EVALUATION:
+  metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1
+  - map
+  - auc
+  num_test_images: 50
+  track_efficiency:
+    flops: true
+    memory: true
+    speed: true
+EXPERIMENTS:
+  exp1_baseline:
+    description: CLIP baseline without graph RAG
+    use_graph: false
+  exp2_entities:
+    description: With entity extraction only
+    num_retrieved_graphs: 1
+    use_graph: true
+  exp3_full_graph:
+    description: Full graph RAG with retrieval
+    num_retrieved_graphs: 3
+    use_graph: true
+  exp4_with_gnn:
+    description: With GNN enhancement
+    gnn_layers: 2
+    num_retrieved_graphs: 3
+    use_graph: true
+  exp5_k_sensitivity:
+    description: Sensitivity to number of retrieved graphs
+    num_retrieved_graphs:
+    - 1
+    - 3
+    - 5
+    - 10
+    use_graph: true
+LOGGING:
+  eval_every_n_epochs: 1
+  log_dir: ./logs
+  log_every_n_steps: 10
+  results_dir: ./results
+  save_dir: ./checkpoints
+  save_every_n_epochs: 1
+  use_wandb: false
+  wandb_project: graph-rag-vision
+MODEL:
+  clip_model: openai/clip-vit-base-patch32
+  embedding_dim: 512
+  freeze_encoders: true
+  gnn:
+    hidden_dim: 256
+    num_heads: 4
+    num_layers: 2
+  graph_retrieval:
+    enabled: true
+    index_type: faiss
+    num_retrieved_graphs: 3
+PAPER:
+  authors:
+  - Psanjybhai
+  title: Graph RAG for Vision-Language Models
+  track_for_paper:
+    ablation_results: true
+    accuracy: true
+    flops: true
+    memory: true
+    parameters: true
+    per_class_metrics: true
+    speed: true
+    visualization: true
+SYSTEM:
+  num_workers: 4
+  pin_memory: true
+  seed: 42
+  verbose: true
+TRAINING:
+  augmentation:
+    color_jitter: 0.2
+    crop_size: 224
+    gaussian_blur: 3
+    horizontal_flip: true
+    random_crop: true
+  batch_size: 8
+  device: mps
+  learning_rate: 1.0e-05
+  lr_scheduler:
+    type: cosine
+    warmup_epochs: 1
+    warmup_factor: 0.1
+  num_epochs: 5
+  optimizer: adam
+  weight_decay: 0.0001

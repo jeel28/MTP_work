@@ -1,0 +1,26 @@
+device mps  train 20000  val 1000  losses ['cos', 'con', 'sim']  arch efficientnet_b0
+ep  1/15  cos 0.6847  con 2.7263  sim 2.4172  | val i2t R@1 24.4 t2i R@1 27.9  (292s)
+ep  2/15  cos 0.3131  con 1.0329  sim 0.8332  | val i2t R@1 28.8 t2i R@1 35.5  (288s)
+ep  3/15  cos 0.2765  con 0.8333  sim 0.6611  | val i2t R@1 32.8 t2i R@1 35.7  (287s)
+ep  4/15  cos 0.2594  con 0.7270  sim 0.5773  | val i2t R@1 33.4 t2i R@1 36.4  (291s)
+ep  5/15  cos 0.2483  con 0.6478  sim 0.5257  | val i2t R@1 34.2 t2i R@1 37.3  (292s)
+ep  6/15  cos 0.2385  con 0.5911  sim 0.4820  | val i2t R@1 36.2 t2i R@1 38.1  (287s)
+ep  7/15  cos 0.2305  con 0.5441  sim 0.4395  | val i2t R@1 36.8 t2i R@1 40.5  (292s)
+ep  8/15  cos 0.2233  con 0.5007  sim 0.4138  | val i2t R@1 37.6 t2i R@1 40.7  (300s)
+ep  9/15  cos 0.2167  con 0.4638  sim 0.3866  | val i2t R@1 37.1 t2i R@1 41.8  (289s)
+ep 10/15  cos 0.2113  con 0.4437  sim 0.3592  | val i2t R@1 38.1 t2i R@1 43.4  (287s)
+ep 11/15  cos 0.2074  con 0.4271  sim 0.3446  | val i2t R@1 40.1 t2i R@1 44.8  (297s)
+ep 12/15  cos 0.2044  con 0.4058  sim 0.3331  | val i2t R@1 41.2 t2i R@1 44.7  (298s)
+ep 13/15  cos 0.2021  con 0.3921  sim 0.3197  | val i2t R@1 41.1 t2i R@1 44.7  (296s)
+ep 14/15  cos 0.2010  con 0.3870  sim 0.3197  | val i2t R@1 41.6 t2i R@1 44.5  (287s)
+ep 15/15  cos 0.2005  con 0.3780  sim 0.3099  | val i2t R@1 41.6 t2i R@1 44.8  (287s)
+
+TEST (10 splits x 1000 images)
+  i2t_r1: student 39.91 +- 1.20   teacher 51.95
+  i2t_r5: student 74.13 +- 1.17   teacher 79.72
+  i2t_r10: student 86.46 +- 1.06   teacher 89.48
+  t2i_r1: student 42.60 +- 1.42   teacher 47.86
+  t2i_r5: student 75.88 +- 1.10   teacher 76.45
+  t2i_r10: student 87.22 +- 0.66   teacher 86.92
+  cos(student, teacher) = 0.7935
+saved graph_rag_blip/phase_1_5k_poc/results/distill/eb0_all_s0.json   params 5.84M   train 72.9 min
